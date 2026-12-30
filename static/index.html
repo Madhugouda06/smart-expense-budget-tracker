@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PocketPlan | Team 2</title><link rel="stylesheet" href="/static/style.css">
+<header><strong><i>₹</i> PocketPlan</strong><span>SDC &nbsp; / &nbsp; Project</span></header>
+<main>
+<form id="auth" class="card"><small>PERSONAL FINANCE</small><h1>Plan your month.</h1>
+<p>Track spending and see how much you have left.</p>
+<label>Username<input id="username" required pattern="[a-zA-Z0-9_]{3,30}" placeholder="3–30 letters, digits or underscores"></label>
+<label>Password<input id="password" type="password" minlength="8" maxlength="128" required placeholder="At least 8 characters"></label>
+<button>Sign in</button> <button class="soft" value="register">Create account</button>
+<hr><button type="button" id="demo" class="soft">Explore demo →</button></form>
+<section id="home" hidden>
+<div class="row"><div><small id="who"></small><h1>Monthly overview</h1></div>
+<div><input type="month" id="month" aria-label="Month"><button class="soft" id="logout">Sign out</button></div></div>
+<div id="stats"></div>
+<div class="grid"><article class="card"><div class="row"><h2>Budget watch</h2><button id="limitBtn" class="soft">Set limit</button></div><div id="limits"></div></article>
+<article class="card"><h2>Spending mix</h2><div id="mix"></div><p id="insight"></p></article></div>
+<article class="card"><div class="row"><h2>Transactions</h2><div><button id="csv" class="soft">Export CSV</button> <button id="add">+ Add entry</button></div></div>
+<input id="query" placeholder="Search notes or categories" aria-label="Search"> <select id="filter" aria-label="Type"><option>All types</option><option>Income</option><option>Expense</option></select>
+<div id="list"></div></article></section></main>
+<dialog id="modal"><form id="entry"><h2 id="title"></h2>
+<label>Type<select id="kind"><option>Expense</option><option>Income</option></select></label>
+<label>Category<select id="category"></select></label>
+<label>Amount (₹)<input id="amount" type="number" min=".01" step=".01" max="999999999.99" required></label>
+<label>Date<input id="day" type="date" required></label>
+<label>Note<input id="note" maxlength="100"></label><button>Save entry</button> <button class="soft" type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<dialog id="budget"><form id="cap"><h2>Monthly limit</h2><label>Category<select id="group"></select></label>
+<label>Limit (₹)<input id="value" type="number" min="0" step=".01" max="999999999.99" required></label>
+<p>Enter 0 to remove a limit.</p><button>Save limit</button> <button class="soft" type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<script src="/static/logic.js"></script><script src="/static/app.js"></script></html>
+

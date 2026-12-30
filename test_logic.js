@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict')
+const {summarize,statusText}=require('./static/logic')
+assert.deepEqual(summarize([{kind:'Income',amount:10000},{kind:'Expense',category:'Food',amount:345},{kind:'Expense',category:'Food',amount:500}]),{income:10000,spent:845,balance:9155,by:{Food:845}})
+assert.deepEqual([79,80,100,101].map(x=>statusText(x,100)),['On track','Near limit','Limit reached','Over budget'])
+console.log('Calculation checks passed')
